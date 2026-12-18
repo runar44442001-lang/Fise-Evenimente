@@ -296,7 +296,7 @@ const norm=o=>JSON.stringify(o,(k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?
 function applyRemote(r,id){
   const ae=document.activeElement;let sel=null;
   if(ae&&ae.closest&&ae.closest("#app")){
-    const a=["data-k","data-fr","data-ri","data-qi","data-x"].find(n=>ae.hasAttribute(n));
+    const a=["data-k","data-fr","data-ri","data-qi","data-x","data-pay"].find(n=>ae.hasAttribute(n));
     if(a)sel={a,v:ae.getAttribute(a),s:ae.selectionStart,e:ae.selectionEnd}}
   const y=window.scrollY;
   Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,r,{id});
