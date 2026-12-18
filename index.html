@@ -259,10 +259,10 @@ function earnings(){
  document.querySelectorAll(".chips button[data-y]").forEach(b=>b.onclick=()=>{yr=+b.dataset.y;earnings()});
 }
 function hist(){
-  const years=[...new Set(S.map(f=>dparts(f.d).y))].filter(Boolean).sort((a,b)=>b-a);
-  if(!yr||!years.includes(yr))yr=years[0]||2026;
+  const years=[...new Set(S.map(f=>dparts(f.d).y))].filter(Boolean).sort((a,b)=>a-b);
+  if(!yr||!years.includes(yr))yr=years[years.length-1]||2026;;
   const inY=S.filter(f=>dparts(f.d).y===yr);
-  const months=[...new Set(inY.map(f=>dparts(f.d).m))].sort((a,b)=>a-b);
+  const months=[...new Set(inY.map(f=>dparts(f.d).m))].sort((a,b)=>b-a);
   let L=inY.filter(f=>(flt==="all"||dparts(f.d).m==flt)&&(!qs||(f.n+" "+f.s).toLowerCase().includes(qs.toLowerCase())));
  const tm=f=>{const m=String(f.i||"").match(/(\d{1,2})\s*:\s*(\d{2})/);return m?+m[1]*60+ +m[2]:0};
 L.sort((a,b)=>{const A=dparts(a.d),B=dparts(b.d);return (A.y-B.y)||(B.m-A.m)||((B.day||0)-(A.day||0))||(tm(a)-tm(b))});
