@@ -264,7 +264,8 @@ function hist(){
   const inY=S.filter(f=>dparts(f.d).y===yr);
   const months=[...new Set(inY.map(f=>dparts(f.d).m))].sort((a,b)=>a-b);
   let L=inY.filter(f=>(flt==="all"||dparts(f.d).m==flt)&&(!qs||(f.n+" "+f.s).toLowerCase().includes(qs.toLowerCase())));
-  L.sort((a,b)=>b.d<a.d?-1:1);
+  const tk=f=>{const m=String(f.i||"").match(/(\d{1,2})\s*:\s*(\d{2})/);return (f.d||"")+" "+(m?m[1].padStart(2,"0")+":"+m[2]:"00:00")};
+L.sort((a,b)=>tk(a)<tk(b)?-1:tk(a)>tk(b)?1:0);
   const pp=L.reduce((a,f)=>a+(+f.p||0),0);
   const tagOf=f=>{const e=evOf(f);return e==="team"?'<span class="tag" style="display:inline">Team</span>':e==="scoala"?'<span class="tag" style="display:inline">Școală</span>':f.t==="LV"?'<span class="tag" style="display:inline">L-V</span>':""};
   $("#app").innerHTML=`<div class="stats"><div class="stat"><b>${L.length}</b><span>evenimente</span></div><div class="stat"><b>${pp}</b><span>participanți</span></div></div>
