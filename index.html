@@ -377,6 +377,7 @@ function form(){
   document.querySelectorAll("[data-x]").forEach(e=>e.oninput=()=>{cur.x[e.dataset.x]=+e.value;ch()});
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const i=b.dataset.q;cur.q[i]=Math.max(0,(+cur.q[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.q[i];ch()});
   document.querySelectorAll("[data-qi]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.qi]=Math.max(0,+e.value||0);ch()});
+  document.querySelectorAll("[data-pay]").forEach(e=>e.oninput=()=>{cur.q[e.dataset.pay]=Math.max(0,+e.value||0);ch()});
   document.querySelectorAll("[data-xq]").forEach(b=>b.onclick=()=>{const i=b.dataset.xq;cur.x[i]=Math.max(0,(+cur.x[i]||0)+ +b.dataset.s);b.parentNode.querySelector("input").value=cur.x[i];ch()});
   $("#dl").onclick=()=>{if(confirm("Ștergi această fișă?")){clearTimeout(svT);pend=null;deleteDoc(doc(db,"fise",cur.id));curFiles.forEach(f=>deleteDoc(doc(db,"fise_files",f.id)));view="hist";render()}};
   initFiles();
