@@ -353,7 +353,7 @@ function form(){
   ${filesHTML()}
   <div class="actions"><button onclick="window.print()">Printează</button><span class="sp"></span><button class="dng" id="dl">Șterge</button></div>`;
   const T=(s,v)=>{const el=$(s);if(el)el.textContent=v};
-  const upd=()=>{DR.forEach((x,i)=>T("#dt"+i,+cur.q[i]||0));
+  const upd=()=>{DR.forEach((x,i)=>{const e=$("#dt"+i);if(e&&document.activeElement!==e)e.value=+cur.q[i]||0});document.querySelectorAll("[data-qi]").forEach(e=>{if(document.activeElement!==e)e.value=+cur.q[e.dataset.qi]||0});
     document.querySelectorAll("[data-ri]").forEach(e=>{if(document.activeElement!==e)e.value=frv(cur,e.dataset.ri)-(+cur.q[e.dataset.ri]||0)});
     T("#tdc",cnt(cur)+" buc · "+fmt(drinksTot(cur)));
     [0,1].forEach(j=>T("#xt"+j,(+cur.x[2*j]||0)*(+cur.x[2*j+1]||0)));
